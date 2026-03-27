@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamolon Osh Bron sayti</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root{
+      --bg:#f6f1ea;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#6b7280;
+      --gold:#d4a84f;
+      --brown:#7a4e2d;
+      --brown2:#b07b4f;
+      --green:#2e8b57;
+      --red:#c0392b;
+      --blue:#2f6fa3;
+      --teal:#0f8b8d;
+      --dark:#5a3d28;
+      --shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #fff7ea 0%, transparent 28%),
+        radial-gradient(circle at bottom right, #f2dfc9 0%, transparent 22%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--brown), var(--brown2));
+      color: white;
+      text-align: center;
+      padding: 20px 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 8px 0 0 0;
+      opacity: 0.95;
+    }
+
+    .header-topbar{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .clock-badge{
+      display:inline-block;
+      background: rgba(255,255,255,0.18);
+      border:1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 14px 28px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border: 1px solid rgba(122,78,45,0.08);
+    }
+
+    .panel-title{
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    input, select {
+      border: 1px solid #dcc7b4;
+      background: #fffdfa;
+      outline: none;
+    }
+
+    input:focus, select:focus{
+      border-color: #c59258;
+      box-shadow: 0 0 0 3px rgba(197,146,88,0.15);
+    }
+
+    button {
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.18s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.97;
+    }
+
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-dark { background: var(--dark); }
+    .btn-blue { background: var(--blue); }
+    .btn-teal { background: var(--teal); }
+
+    .main-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 16px;
+      padding: 14px 10px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+    }
+
+    .s1 { background: linear-gradient(135deg, #2f6fa3, #498cc2); }
+    .s2 { background: linear-gradient(135deg, #2e8b57, #3aa86b); }
+    .s3 { background: linear-gradient(135deg, #c0392b, #d95b4f); }
+    .s4 { background: linear-gradient(135deg, #8e5b3a, #b17a4a); }
+
+    .message {
+      margin-top: 14px;
+      font-weight: bold;
+      color: var(--brown);
+      line-height: 1.5;
+      background: #fff7ed;
+      border: 1px solid #efd6bf;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .note {
+      margin-top: 10px;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .selected-info{
+      margin-top: 12px;
+      background: linear-gradient(135deg, #fffaf2, #fff2df);
+      border: 1px solid #ecd2a8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .selected-info strong{
+      color: var(--brown);
+    }
+
+    .search-box {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto auto auto;
+      gap: 10px;
+    }
+
+    .search-result {
+      margin-top: 12px;
+      background: #fff8eb;
+      border: 1px solid #ead0a1;
+      color: #6b4a13;
+      padding: 12px;
+      border-radius: 12px;
+      display: none;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .tables {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 18px;
+      justify-items: center;
+    }
+
+    .table-box {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border: 4px solid transparent;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 10px 18px rgba(0,0,0,0.16),
+        inset 0 0 0 8px rgba(255,255,255,0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .table-box:hover{
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 14px 22px rgba(0,0,0,0.18),
+        inset 0 0 0 8px rgba(255,255,255,0.14);
+    }
+
+    .table-box .plate-rim{
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      box-shadow:
+        inset 0 0 0 10px rgba(255,240,210,0.45),
+        inset 0 0 0 22px rgba(120,70,25,0.12);
+      z-index:1;
+    }
+
+    .table-box .food-image{
+      position:absolute;
+      inset:16px;
+      border-radius:50%;
+      background-image: url('osh-lagan.jpg');
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.20);
+      z-index:0;
+      transition: filter 0.2s ease;
+    }
+
+    .table-box .overlay{
+      position:absolute;
+      inset:16px;
+      border-radius:50%;
+      z-index:1;
+      transition: background 0.2s ease;
+    }
+
+    .table-box .content{
+      position: relative;
+      z-index: 3;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      height:100%;
+      padding: 18px 12px;
+      line-height: 1.3;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    .table-box .title{
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .table-box .sub{
+      display:block;
+      font-size: 11px;
+      font-weight: normal;
+      margin-top: 4px;
+      max-width: 90px;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    /* BO'SH STOL = YASHIL */
+    .available{
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 35%),
+        linear-gradient(145deg, #3aa86b, #1f7a4c);
+      box-shadow:
+        0 0 0 3px rgba(46, 139, 87, 0.28),
+        0 10px 18px rgba(0,0,0,0.16),
+        inset 0 0 0 8px rgba(255,255,255,0.12);
+    }
+
+    .available .food-image{
+      filter: none;
+    }
+
+    .available .overlay{
+      background: rgba(0, 90, 30, 0.16);
+    }
+
+    /* BRON QILINGANDAN KEYIN = QIZIL */
+    .occupied{
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.20), transparent 35%),
+        linear-gradient(145deg, #d95b4f, #b22222);
+      box-shadow:
+        0 0 0 3px rgba(220, 53, 69, 0.34),
+        0 14px 24px rgba(170, 20, 20, 0.22),
+        inset 0 0 0 8px rgba(255,255,255,0.12);
+    }
+
+    .occupied .food-image{
+      filter: brightness(0.62) sepia(22%) saturate(155%);
+    }
+
+    .occupied .overlay{
+      background: rgba(210, 20, 20, 0.34);
+    }
+
+    .selected {
+      border-color: #ffe28a;
+      box-shadow:
+        0 0 0 4px rgba(255,226,138,0.35),
+        0 14px 24px rgba(0,0,0,0.20),
+        inset 0 0 0 8px rgba(255,255,255,0.16);
+    }
+
+    .db-panel { display: none; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee0d0;
+      padding: 10px 8px;
+      text-align: left;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8efe5;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .pill-red { background: var(--red); }
+    .pill-green { background: var(--green); }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 180px 180px;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top left, #fff6e9 0%, transparent 35%),
+        linear-gradient(135deg, #f5eadb, #ecd1ae);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.14);
+    }
+
+    .login-title {
+      margin: 0 0 8px 0;
+      text-align: center;
+      color: var(--brown);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .logout-btn {
+      max-width: 180px;
+      margin: 0 auto;
+      display: inline-block;
+      width: auto;
+      padding: 10px 18px;
+    }
+
+    @media (max-width: 900px) {
+      .search-box,
+      .toolbar,
+      .stats,
+      .main-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .tables{
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 16px;
+      }
+
+      .table-box{
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <h2 class="login-title">Kamolon Osh Bron</h2>
+      <p style="text-align:center;color:#666;">Tizimga kirish uchun kod kiriting</p>
+
+      <label for="loginPassword">Kirish kodi</label>
+      <input type="password" id="loginPassword" placeholder="Kodni kiriting" />
+
+      <button class="btn-blue" style="margin-top:12px;" onclick="loginToSystem()">Kirish</button>
+
+      <div id="loginMessage" style="margin-top:12px;color:#c0392b;font-weight:bold;text-align:center;"></div>
+
+      <div class="note">
+        Rasm ishlashi uchun <strong>osh-lagan.jpg</strong> faylini HTML bilan bir papkaga qo‘ying.
+      </div>
+    </div>
+  </div>
+
+  <div id="appWrapper" class="hidden">
+    <header>
+      <h1>Kamolon Osh Bron sayti</h1>
+      <p>Milliy va zamonaviy bron boshqaruvi</p>
+      <div class="header-topbar">
+        <div class="clock-badge" id="liveClock">--:--</div>
+        <button class="btn-red logout-btn" onclick="logoutSystem()">Chiqish</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="panel">
+        <div class="panel-title">Bron ma'lumotlari</div>
+
+        <div class="form-grid">
+          <div>
+            <label>Ism</label>
+            <input type="text" id="customerName" placeholder="Masalan: Ali" />
+          </div>
+          <div>
+            <label>Telefon</label>
+            <input type="text" id="customerPhone" placeholder="Masalan: 901234567" />
+          </div>
+          <div>
+            <label>Sana</label>
+            <input type="date" id="bookingDate" />
+          </div>
+          <div>
+            <label>Soat</label>
+            <input type="time" id="bookingTime" step="1800" />
+          </div>
+          <div>
+            <label>Odam soni</label>
+            <input type="number" id="peopleCount" min="1" value="1" />
+          </div>
+        </div>
+
+        <div class="main-actions">
+          <div>
+            <button class="btn-green" onclick="bookTableAction()">Bron qilish</button>
+          </div>
+          <div>
+            <button class="btn-red" onclick="freeSelectedTable()">Bo'shatish</button>
+          </div>
+          <div>
+            <button class="btn-dark" onclick="openDatabasePanel()">Ro'yxat</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat s1">Jami: <span id="totalTables">125</span></div>
+          <div class="stat s2">Bo'sh: <span id="freeTables">0</span></div>
+          <div class="stat s3">Band: <span id="busyTables">0</span></div>
+          <div class="stat s4">Tanlangan kun: <span id="selectedDayCount">0</span></div>
+        </div>
+
+        <div class="selected-info" id="selectedInfo">
+          <strong>Tanlangan stol:</strong> Hozircha stol tanlanmagan.
+        </div>
+
+        <div class="message" id="message">Tizim tayyor.</div>
+        <div class="note">
+          Stol tanlasangiz o‘sha stol band qilinadi. Stol tanlanmasa, tizim avtomatik navbatdagi bo‘sh stolni band qiladi.
+          Bo‘shatish esa tanlangan stolning shu kundagi eng yaqin aktiv bronini topib bo‘shatadi.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Qidiruv</div>
+        <div class="search-box">
+          <input type="text" id="searchText" placeholder="Ism yoki telefon oxiri bilan qidiring" />
+          <select id="statusFilter">
+            <option value="all">Hammasi</option>
+            <option value="active">Faqat band</option>
+            <option value="inactive">Faqat bo'sh</option>
+          </select>
+          <button class="btn-dark" onclick="searchBooking()">Qidirish</button>
+          <button class="btn-blue" onclick="showSelectedDayBookings()">Tanlangan kun</button>
+          <button class="btn-teal" onclick="resetSearch()">Tozalash</button>
+        </div>
+        <div class="search-result" id="searchResult"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Stollar</div>
+        <div class="tables" id="tablesContainer"></div>
+      </div>
+
+      <div class="panel db-panel" id="databasePanel">
+        <h2 style="margin-top:0;color:#6b4423;">Bronlar ro'yxati</h2>
+
+        <div class="toolbar">
+          <div>
+            <label>Qidiruv</label>
+            <input type="text" id="dbSearch" placeholder="Ism, telefon, stol, sana" />
+          </div>
+          <div>
+            <label>Saralash</label>
+            <select id="sortBy" onchange="renderDatabaseTable()">
+              <option value="date_desc">Yangi sana</option>
+              <option value="date_asc">Eski sana</option>
+              <option value="table_asc">Stol 1-125</option>
+              <option value="name_asc">Ism A-Z</option>
+              <option value="phone_asc">Telefon A-Z</option>
+            </select>
+          </div>
+          <div>
+            <label>Holat</label>
+            <select id="dbStatusFilter" onchange="renderDatabaseTable()">
+              <option value="all">Hammasi</option>
+              <option value="active">Band</option>
+              <option value="inactive">Bo'sh</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="muted">
+          Hamma saqlangan bronlar shu yerga tushadi. Jadvalni qidirish va saralash mumkin.
+        </div>
+
+        <div style="margin-top:10px;max-width:220px;">
+          <button class="btn-teal" onclick="downloadPDFReport()">PDF yuklab olish</button>
+        </div>
+
+        <div class="table-wrap" id="printArea">
+          <table>
+            <thead>
+              <tr>
+                <th onclick="setQuickSort('id_desc')">#</th>
+                <th onclick="setQuickSort('name_asc')">Ism</th>
+                <th onclick="setQuickSort('phone_asc')">Telefon</th>
+                <th onclick="setQuickSort('table_asc')">Stol</th>
+                <th onclick="setQuickSort('date_desc')">Sana</th>
+                <th>Soat</th>
+                <th>Odam</th>
+                <th>Holat</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="databaseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_TABLES = 125;
+    const SYSTEM_PASSWORD = 'odam';
+
+    let selectedTable = null;
+    let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+
+    function qs(id) {
+      return document.getElementById(id);
+    }
+
+    function loginToSystem() {
+      const pass = qs('loginPassword').value.trim();
+
+      if (pass === SYSTEM_PASSWORD) {
+        sessionStorage.setItem('kamolon_logged_in', '1');
+        qs('loginScreen').classList.add('hidden');
+        qs('appWrapper').classList.remove('hidden');
+        qs('loginMessage').textContent = '';
+        initializeApp();
+      } else {
+        qs('loginMessage').textContent = 'Kirish kodi noto‘g‘ri.';
+      }
+    }
+
+    function logoutSystem() {
+      sessionStorage.removeItem('kamolon_logged_in');
+      qs('appWrapper').classList.add('hidden');
+      qs('loginScreen').classList.remove('hidden');
+      qs('loginPassword').value = '';
+      qs('loginMessage').textContent = '';
+    }
+
+    function autoLoginIfRemembered() {
+      if (sessionStorage.getItem('kamolon_logged_in') === '1') {
+        qs('loginScreen').classList.add('hidden');
+        qs('appWrapper').classList.remove('hidden');
+        initializeApp();
+      }
+    }
+
+    function initializeApp() {
+      setDefaultDateTime();
+      startClock();
+      renderTables();
+      updateSelectedInfo();
+    }
+
+    function saveBookings() {
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+    }
+
+    function setDefaultDateTime() {
+      const now = new Date();
+      qs('bookingDate').value = now.toISOString().split('T')[0];
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      qs('bookingTime').value = `${hh}:${mm}`;
+    }
+
+    function startClock() {
+      function updateClock() {
+        const now = new Date();
+        const date = now.toLocaleDateString('uz-UZ');
+        const time = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        qs('liveClock').textContent = `${date} • ${time}`;
+      }
+      updateClock();
+      clearInterval(window.__kamolonClockInterval);
+      window.__kamolonClockInterval = setInterval(updateClock, 1000);
+    }
+
+    function setMessage(text) {
+      qs('message').textContent = text;
+    }
+
+    function normalizePhone(value) {
+      return String(value || '').replace(/\D/g, '');
+    }
+
+    function parseMinutes(timeStr) {
+      const parts = String(timeStr).split(':');
+      const h = Number(parts[0] || 0);
+      const m = Number(parts[1] || 0);
+      return h * 60 + m;
+    }
+
+    function hasTimeConflict(tableNumber, date, time) {
+      const target = parseMinutes(time);
+
+      return bookings.some(b => {
+        if (!b.active) return false;
+        if (b.table !== tableNumber) return false;
+        if (b.date !== date) return false;
+        const booked = parseMinutes(b.time);
+        return Math.abs(booked - target) < 30;
+      });
+    }
+
+    function getNearestConflict(tableNumber, date, time) {
+      const target = parseMinutes(time);
+
+      return bookings.find(b => {
+        if (!b.active) return false;
+        if (b.table !== tableNumber) return false;
+        if (b.date !== date) return false;
+        const booked = parseMinutes(b.time);
+        return Math.abs(booked - target) < 30;
+      });
+    }
+
+    function getClosestActiveBookingForSelectedTable() {
+      if (!selectedTable) return null;
+
+      const date = qs('bookingDate').value;
+      const time = qs('bookingTime').value;
+      const target = parseMinutes(time);
+
+      const sameDay = bookings.filter(b =>
+        b.active &&
+        b.table === selectedTable &&
+        b.date === date
+      );
+
+      if (!sameDay.length) return null;
+
+      sameDay.sort((a, b) => Math.abs(parseMinutes(a.time) - target) - Math.abs(parseMinutes(b.time) - target));
+      return sameDay[0];
+    }
+
+    function selectTable(tableNumber) {
+      selectedTable = tableNumber;
+      renderTables();
+      updateSelectedInfo();
+      setMessage(tableNumber + '-stol tanlandi.');
+    }
+
+    function updateSelectedInfo() {
+      const box = qs('selectedInfo');
+      if (!selectedTable) {
+        box.innerHTML = `<strong>Tanlangan stol:</strong> Hozircha stol tanlanmagan.`;
+        return;
+      }
+
+      const nearest = getClosestActiveBookingForSelectedTable();
+      if (nearest) {
+        box.innerHTML = `
+          <strong>Tanlangan stol:</strong> ${selectedTable}-stol<br>
+          <strong>Holati:</strong> Band<br>
+          <strong>Mijoz:</strong> ${nearest.customerName || '-'}<br>
+          <strong>Telefon:</strong> ${nearest.phone || '-'}<br>
+          <strong>Bron vaqti:</strong> ${nearest.date} ${nearest.time}
+        `;
+      } else {
+        box.innerHTML = `
+          <strong>Tanlangan stol:</strong> ${selectedTable}-stol<br>
+          <strong>Holati:</strong> Hozircha bo'sh
+        `;
+      }
+    }
+
+    function updateStats() {
+      const date = qs('bookingDate').value;
+      const time = qs('bookingTime').value;
+
+      let busy = 0;
+      for (let i = 1; i <= TOTAL_TABLES; i++) {
+        if (hasTimeConflict(i, date, time)) busy++;
+      }
+
+      const selectedDayCount = bookings.filter(b => b.date === date && b.active).length;
+
+      qs('totalTables').textContent = TOTAL_TABLES;
+      qs('busyTables').textContent = busy;
+      qs('freeTables').textContent = TOTAL_TABLES - busy;
+      qs('selectedDayCount').textContent = selectedDayCount;
+    }
+
+    function renderTables() {
+      const container = qs('tablesContainer');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      const date = qs('bookingDate').value;
+      const time = qs('bookingTime').value;
+
+      for (let i = 1; i <= TOTAL_TABLES; i++) {
+        const conflictBooking = getNearestConflict(i, date, time);
+        const busy = !!conflictBooking;
+
+        const div = document.createElement('div');
+        div.className = 'table-box ' + (busy ? 'occupied' : 'available');
+
+        if (selectedTable === i) {
+          div.classList.add('selected');
+        }
+
+        div.innerHTML = `
+          <div class="plate-rim"></div>
+          <div class="food-image"></div>
+          <div class="overlay"></div>
+          <div class="content">
+            <div class="title">${i}-stol</div>
+            <small class="sub">${busy ? 'Band' : "Bo'sh"}</small>
+            ${
+              busy
+                ? `<small class="sub">${conflictBooking.customerName || '-'}</small>
+                   <small class="sub">${conflictBooking.time}</small>`
+                : `<small class="sub">${time}</small>`
+            }
+          </div>
+        `;
+
+        div.onclick = () => selectTable(i);
+        container.appendChild(div);
+      }
+
+      updateStats();
+      updateSelectedInfo();
+      renderDatabaseTable();
+    }
+
+    function validateInputs() {
+      if (!qs('customerName').value.trim()) {
+        setMessage('Ismni kiriting.');
+        return false;
+      }
+
+      if (!qs('customerPhone').value.trim()) {
+        setMessage('Telefon raqamini kiriting.');
+        return false;
+      }
+
+      if (!qs('bookingDate').value) {
+        setMessage('Sanani tanlang.');
+        return false;
+      }
+
+      if (!qs('bookingTime').value) {
+        setMessage('Soatni tanlang.');
+        return false;
+      }
+
+      return true;
+    }
+
+    function createBooking(tableNumber) {
+      const booking = {
+        id: Date.now() + Math.random(),
+        customerName: qs('customerName').value.trim(),
+        phone: qs('customerPhone').value.trim(),
+        phoneNormalized: normalizePhone(qs('customerPhone').value),
+        table: tableNumber,
+        date: qs('bookingDate').value,
+        time: qs('bookingTime').value,
+        people: qs('peopleCount').value || 1,
+        active: true,
+        createdAt: new Date().toISOString()
+      };
+
+      bookings.push(booking);
+      saveBookings();
+      return booking;
+    }
+
+    function tryBookTable(tableNumber) {
+      const date = qs('bookingDate').value;
+      const time = qs('bookingTime').value;
+      const conflict = getNearestConflict(tableNumber, date, time);
+
+      if (conflict) {
+        setMessage(`${tableNumber}-stol ${conflict.time} da band qilingan. 30 daqiqa oralig‘ida yana band qilib bo‘lmaydi.`);
+        return false;
+      }
+
+      createBooking(tableNumber);
+      selectedTable = tableNumber;
+      renderTables();
+      setMessage(tableNumber + '-stol band qilindi.');
+      return true;
+    }
+
+    function bookNextTable() {
+      if (!validateInputs()) return;
+
+      for (let i = 1; i <= TOTAL_TABLES; i++) {
+        if (!hasTimeConflict(i, qs('bookingDate').value, qs('bookingTime').value)) {
+          tryBookTable(i);
+          return;
+        }
+      }
+
+      setMessage("Bo'sh stol yo'q.");
+    }
+
+    function bookSelectedTable() {
+      if (!validateInputs()) return;
+
+      if (!selectedTable) {
+        setMessage('Avval stol tanlang.');
+        return;
+      }
+
+      tryBookTable(selectedTable);
+    }
+
+    function bookTableAction() {
+      if (selectedTable) {
+        bookSelectedTable();
+      } else {
+        bookNextTable();
+      }
+    }
+
+    function freeSelectedTable() {
+      if (!selectedTable) {
+        setMessage('Avval stol tanlang.');
+        return;
+      }
+
+      const nearestBooking = getClosestActiveBookingForSelectedTable();
+
+      if (!nearestBooking) {
+        setMessage("Tanlangan stol uchun shu kunda aktiv bron topilmadi.");
+        return;
+      }
+
+      nearestBooking.active = false;
+      saveBookings();
+      renderTables();
+      setMessage(`${selectedTable}-stol ${nearestBooking.time} dagi bron bo'shatildi.`);
+    }
+
+    function searchBooking() {
+      const query = qs('searchText').value.trim().toLowerCase();
+      const phoneQuery = normalizePhone(query);
+      const status = qs('statusFilter').value;
+
+      const found = bookings.filter(b => {
+        const matchQuery =
+          !query ||
+          (b.customerName || '').toLowerCase().includes(query) ||
+          (b.phoneNormalized || '').includes(phoneQuery) ||
+          (b.phoneNormalized || '').endsWith(phoneQuery);
+
+        const matchStatus =
+          status === 'all' ||
+          (status === 'active' && b.active) ||
+          (status === 'inactive' && !b.active);
+
+        return matchQuery && matchStatus;
+      });
+
+      qs('searchResult').style.display = 'block';
+
+      if (!found.length) {
+        qs('searchResult').textContent = 'Topilmadi.';
+        return;
+      }
+
+      qs('searchResult').innerHTML = found
+        .slice(0, 20)
+        .map(b => `${b.customerName} — ${b.phone} — ${b.date} ${b.time} — ${b.table}-stol — ${b.active ? 'Band' : "Bo'sh"}`)
+        .join('<br>');
+
+      const first = found[0];
+      qs('bookingDate').value = first.date;
+      qs('bookingTime').value = first.time;
+      selectedTable = first.table;
+      renderTables();
+    }
+
+    function showSelectedDayBookings() {
+      if (!qs('bookingDate').value) {
+        qs('searchResult').style.display = 'block';
+        qs('searchResult').textContent = 'Sanani tanlang.';
+        return;
+      }
+
+      const found = bookings.filter(b => b.date === qs('bookingDate').value);
+
+      qs('searchResult').style.display = 'block';
+
+      if (!found.length) {
+        qs('searchResult').textContent = 'Tanlangan kunda bron yo‘q.';
+        return;
+      }
+
+      qs('searchResult').innerHTML = found
+        .map(b => `${b.time} — ${b.table}-stol — ${b.customerName} — ${b.phone} — ${b.active ? 'Band' : "Bo'sh"}`)
+        .join('<br>');
+    }
+
+    function resetSearch() {
+      qs('searchText').value = '';
+      qs('statusFilter').value = 'all';
+      qs('searchResult').style.display = 'none';
+      qs('searchResult').innerHTML = '';
+    }
+
+    function openDatabasePanel() {
+      qs('databasePanel').style.display = 'block';
+      qs('databasePanel').scrollIntoView({ behavior: 'smooth' });
+      renderDatabaseTable();
+    }
+
+    function setQuickSort(value) {
+      qs('sortBy').value = value;
+      renderDatabaseTable();
+    }
+
+    function getFilteredSortedBookings() {
+      const q = qs('dbSearch').value.trim().toLowerCase();
+      const status = qs('dbStatusFilter').value;
+
+      let rows = [...bookings].filter(b => {
+        const text = `${b.customerName || ''} ${b.phone || ''} ${b.table} ${b.date} ${b.time}`.toLowerCase();
+
+        const matchQ = !q || text.includes(q);
+
+        const matchStatus =
+          status === 'all' ||
+          (status === 'active' && b.active) ||
+          (status === 'inactive' && !b.active);
+
+        return matchQ && matchStatus;
+      });
+
+      switch (qs('sortBy').value) {
+        case 'date_asc':
+          rows.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+          break;
+        case 'date_desc':
+        case 'id_desc':
+          rows.sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+          break;
+        case 'table_asc':
+          rows.sort((a, b) => a.table - b.table);
+          break;
+        case 'name_asc':
+          rows.sort((a, b) => (a.customerName || '').localeCompare(b.customerName || ''));
+          break;
+        case 'phone_asc':
+          rows.sort((a, b) => (a.phone || '').localeCompare(b.phone || ''));
+          break;
+      }
+
+      return rows;
+    }
+
+    function renderDatabaseTable() {
+      const tbody = qs('databaseTableBody');
+      if (!tbody) return;
+
+      const rows = getFilteredSortedBookings();
+      tbody.innerHTML = '';
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9">Ma'lumot yo'q.</td></tr>`;
+        return;
+      }
+
+      rows.forEach((b, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${b.customerName || '-'}</td>
+          <td>${b.phone || '-'}</td>
+          <td>${b.table}-stol</td>
+          <td>${b.date}</td>
+          <td>${b.time}</td>
+          <td>${b.people}</td>
+          <td><span class="pill ${b.active ? 'pill-red' : 'pill-green'}">${b.active ? 'Band' : "Bo'sh"}</span></td>
+          <td><button class="btn-red" style="padding:6px 10px;font-size:12px;" onclick="deleteBooking('${b.id}')">O‘chirish</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteBooking(id) {
+      const ok = confirm('Shu yozuvni o‘chirasizmi?');
+      if (!ok) return;
+
+      bookings = bookings.filter(b => String(b.id) !== String(id));
+      saveBookings();
+      renderTables();
+      renderDatabaseTable();
+      setMessage('Yozuv o‘chirildi.');
+    }
+
+    function downloadPDFReport() {
+      openDatabasePanel();
+      setTimeout(() => {
+        window.print();
+      }, 200);
+    }
+
+    qs('dbSearch')?.addEventListener('input', renderDatabaseTable);
+    qs('bookingDate')?.addEventListener('change', renderTables);
+    qs('bookingTime')?.addEventListener('change', renderTables);
+
+    qs('loginPassword')?.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        loginToSystem();
+      }
+    });
+
+    autoLoginIfRemembered();
+  </script>
+</body>
+</html>
